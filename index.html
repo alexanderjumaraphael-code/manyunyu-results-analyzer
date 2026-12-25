@@ -5,4 +5,23 @@
 <section class="panel"><small>HIFADHI YA KIFAA</small><h2>Faili zilizohifadhiwa <span id="count">0</span></h2><p>Chagua “Soma PDF” ili kujaribu kutoa maandishi ya PDF. Soma PDF kisha bonyeza “Chambua madaraja” ili kupata idadi ya A, B, C, D na F kwa kila somo.</p><div id="saved"><p class="empty">Bado hakuna faili lililohifadhiwa.</p></div></section>
 <section class="panel result-panel" id="extract-panel" hidden><small>MATOKEO YA USOMAJI</small><h2>Maandishi yaliyopatikana</h2><p id="extract-status"></p><pre id="extract-text"></pre><button id="close-result" class="secondary">Funga</button></section>
 <section class="panel result-panel" id="analysis-panel" hidden><small>UCHAMBUZI WA MADARAJA</small><h2>Matokeo kwa kila somo</h2><p id="analysis-status"></p><div id="analysis-table"></div><button id="download-csv" class="secondary" type="button">Pakua jedwali (CSV)</button></section><section class="notice"><b>Maelezo ya hatua hii</b><p>Mfumo unahesabu madaraja yanayopatikana kwenye maandishi ya PDF. HIST na HIST TZ huchambuliwa kama masomo mawili tofauti. GPA na Division hazihesabiwi katika hatua hii. Injini ya PDF hupakuliwa mara ya kwanza ukiwa online; baada ya hapo mfumo unaweza kuitumia ikiwa imehifadhiwa kwenye cache ya simu.</p></section></main><footer>Manyunyu Secondary School · Mfumo wa matumizi binafsi</footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script><script src="app.js"></script></body></html>
+<section class="panel result-panel" id="combination-panel">
+  <small>HATUA YA TANO</small>
+  <h2>Uchambuzi wa Combinations</h2>
+  <p>Chagua combination ili kuona uchambuzi wa ufaulu wa wanafunzi.</p>
+
+  <label for="combination-select">Chagua Combination</label>
+  <select id="combination-select">
+    <option value="">Chagua combination</option>
+    <option value="PCB">PCB</option>
+    <option value="HKL">HKL</option>
+    <option value="HGK">HGK</option>
+    <option value="HGFa">HGFa</option>
+    <option value="HGLi">HGLi</option>
+    <option value="HGL">HGL</option>
+  </select>
+
+  <div id="combination-analysis">
+    Uchambuzi wa combination utaonekana hapa.
+  </div>
+</section><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script><script src="app.js"></script></body></html>

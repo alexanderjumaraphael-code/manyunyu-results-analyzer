@@ -1,5 +1,7 @@
-const DB='ManyunyuResultsDB',STORE='uploadedFiles';const input=document.getElementById('result-file'),msg=document.getElementById('message'),saved=document.getElementById('saved'),count=document.getElementById('count');
+const DB='ManyunyuResultsDB',STORE='uploadedFiles';
+const input=document.getElementById('result-file'),msg=document.getElementById('message'),saved=document.getElementById('saved'),count=document.getElementById('count');
 let lastExtractedText='',lastAnalysis=[];
+const GRADE_POINTS={A:1,B:2,C:3,D:4,F:5};
 function openDB(){return new Promise((ok,no)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
 function size(n){return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB'}
 async function allFiles(){let d=await openDB();return new Promise((ok,no)=>{let r=d.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
@@ -9,27 +11,31 @@ input.addEventListener('change',async()=>{let f=input.files[0];if(!f)return;let 
 async function readPDF(file){let panel=document.getElementById('extract-panel'),status=document.getElementById('extract-status'),out=document.getElementById('extract-text');panel.hidden=false;out.textContent='';document.getElementById('analysis-panel').hidden=true;panel.scrollIntoView({behavior:'smooth'});if(!window.pdfjsLib){status.textContent='Injini ya kusoma PDF haijapatikana. Hakikisha internet imewashwa, kisha funga na fungua ukurasa tena.';return}status.textContent='Inasoma PDF...';try{let data=await file.blob.arrayBuffer();pdfjsLib.disableWorker=true;let pdf=await pdfjsLib.getDocument({data}).promise;let all='';for(let p=1;p<=pdf.numPages;p++){let page=await pdf.getPage(p);let content=await page.getTextContent();let line=content.items.map(i=>i.str).join(' ');all+='\n--- UKURASA '+p+' ---\n'+line+'\n'}lastExtractedText=all;out.textContent=all.trim()||'Hakuna maandishi yaliyopatikana. Huenda PDF hii ni picha iliyoskanishwa na inahitaji OCR.';status.textContent='Imesomwa kurasa '+pdf.numPages+'. Sasa unaweza kuchambua madaraja.';let b=document.createElement('button');b.textContent='Chambua madaraja';b.className='primary';b.onclick=analyseGrades;status.appendChild(document.createTextNode(' '));status.appendChild(b)}catch(e){status.textContent='Imeshindikana kusoma PDF: '+(e.message||'Hitilafu isiyojulikana')}}
 function countGrades(text,pattern){let counts={A:0,B:0,C:0,D:0,F:0};let re=new RegExp(pattern,'gi'),m;while((m=re.exec(text))!==null){let g=m[1].toUpperCase();if(counts[g]!==undefined)counts[g]++}return counts}
 function analyseGrades(){let t=lastExtractedText;if(!t){alert('Soma PDF kwanza.');return}
-const subjects=[
- ['History (HIST)',String.raw`(?:^|[^A-Z])HIST\s*-\s*'([A-F])'`],
- ['History ya Tanzania (HIST TZ)',String.raw`HIST\s+TZ\s*-\s*'([A-F])'`],
- ['Geography (GEO)',String.raw`GEO\s*-\s*'([A-F])'`],
- ['Kiswahili (KISW)',String.raw`KISW\s*-\s*'([A-F])'`],
- ['English (ENGL)',String.raw`ENGL\s*-\s*'([A-F])'`],
- ['Chemistry (CHEM)',String.raw`CHEM\s*-\s*'([A-F])'`],
- ['Biology (BIO)',String.raw`BIO\s*-\s*'([A-F])'`],
- ['Mathematics (MATH)',String.raw`MATH\s*-\s*'([A-F])'`],
- ['Physics (PHY)',String.raw`PHY\s*-\s*'([A-F])'`],
- ['Business Studies (B/STUDIES)',String.raw`B/STUDIES\s*-\s*'([A-F])'`]
-];
-lastAnalysis=subjects.map(([name,pat])=>{let c=countGrades(t,pat);return {name,...c,total:Object.values(c).reduce((a,b)=>a+b,0)}});
-let html='<div class="table-wrap"><table><thead><tr><th>Somo</th><th>A</th><th>B</th><th>C</th><th>D</th><th>F</th><th>Jumla</th></tr></thead><tbody>';
-for(let r of lastAnalysis)html+=`<tr><th>${r.name}</th><td>${r.A}</td><td>${r.B}</td><td>${r.C}</td><td>${r.D}</td><td>${r.F}</td><td><b>${r.total}</b></td></tr>`;
-html+='</tbody></table></div>';
-document.getElementById('analysis-table').innerHTML=html;
-let hist=lastAnalysis.find(x=>x.name.startsWith('History ('));let histtz=lastAnalysis.find(x=>x.name.startsWith('History ya Tanzania'));
-document.getElementById('analysis-status').textContent='Madaraja yamehesabiwa kwa kila msimbo wa somo. HIST imehesabiwa tofauti na HIST TZ. HIST: '+hist.total+' rekodi; HIST TZ: '+histtz.total+' rekodi. Jumla hizi ni idadi ya alama zilizopatikana kwenye PDF, si lazima ziwe idadi ya watahiniwa wote kwa kila somo.';
-document.getElementById('analysis-panel').hidden=false;document.getElementById('analysis-panel').scrollIntoView({behavior:'smooth'});
+ const subjects=[
+  ['History (HIST)',String.raw`(?:^|[^A-Z])HIST\s*-\s*'([A-F])'`],
+  ['History ya Tanzania (HIST TZ)',String.raw`HIST\s+TZ\s*-\s*'([A-F])'`],
+  ['Geography (GEO)',String.raw`GEO\s*-\s*'([A-F])'`],
+  ['Kiswahili (KISW)',String.raw`KISW\s*-\s*'([A-F])'`],
+  ['English (ENGL)',String.raw`ENGL\s*-\s*'([A-F])'`],
+  ['Chemistry (CHEM)',String.raw`CHEM\s*-\s*'([A-F])'`],
+  ['Biology (BIO)',String.raw`BIO\s*-\s*'([A-F])'`],
+  ['Mathematics (MATH)',String.raw`MATH\s*-\s*'([A-F])'`],
+  ['Physics (PHY)',String.raw`PHY\s*-\s*'([A-F])'`],
+  ['Business Studies (B/STUDIES)',String.raw`B/STUDIES\s*-\s*'([A-F])'`]
+ ];
+ lastAnalysis=subjects.map(([name,pat])=>{let c=countGrades(t,pat);let total=Object.values(c).reduce((a,b)=>a+b,0);let points=Object.entries(c).reduce((sum,[grade,n])=>sum+n*GRADE_POINTS[grade],0);return {name,...c,total,gpa:total?points/total:null,pass:c.A+c.B+c.C+c.D,fail:c.F,passRate:total?100*(c.A+c.B+c.C+c.D)/total:0}});
+ const ranked=[...lastAnalysis].filter(r=>r.total>0).sort((a,b)=>a.gpa-b.gpa||a.name.localeCompare(b.name));ranked.forEach((r,i)=>r.rank=i+1);lastAnalysis.forEach(r=>r.rank=ranked.find(x=>x.name===r.name)?.rank??'—');
+ let html='<div class="table-wrap"><table><thead><tr><th>Somo</th><th>A</th><th>B</th><th>C</th><th>D</th><th>F</th><th>Jumla</th></tr></thead><tbody>';
+ for(let r of lastAnalysis)html+=`<tr><th>${r.name}</th><td>${r.A}</td><td>${r.B}</td><td>${r.C}</td><td>${r.D}</td><td>${r.F}</td><td><b>${r.total}</b></td></tr>`;
+ html+='</tbody></table></div>';
+ let ranking='<div class="table-wrap"><table><thead><tr><th>Nafasi</th><th>Somo</th><th>GPA ya somo</th><th>Waliofaulu</th><th>Asilimia ya ufaulu</th></tr></thead><tbody>';
+ for(let r of ranked)ranking+=`<tr><td>${r.rank}</td><th>${r.name}</th><td><b>${r.gpa.toFixed(4)}</b></td><td>${r.pass} / ${r.total}</td><td>${r.passRate.toFixed(1)}%</td></tr>`;
+ ranking+='</tbody></table></div>';
+ document.getElementById('analysis-table').innerHTML=html+'<h2 style="margin-top:24px">GPA na upangaji wa masomo</h2><p>Masomo yamepangwa kuanzia GPA ndogo (ufaulu bora) hadi GPA kubwa (ufaulu dhaifu).</p>'+ranking+'<p><b>Kanuni:</b> A=1, B=2, C=3, D=4, F=5. GPA ya somo = jumla ya (idadi ya kila daraja × pointi) ÷ jumla ya watahiniwa wa somo hilo.</p>';
+ let hist=lastAnalysis.find(x=>x.name.startsWith('History ('));let histtz=lastAnalysis.find(x=>x.name.startsWith('History ya Tanzania'));
+ document.getElementById('analysis-status').textContent='Madaraja yamehesabiwa kwa kila msimbo wa somo. HIST: '+hist.total+' rekodi; HIST TZ: '+histtz.total+' rekodi. GPA hapa ni GPA ya somo, si GPA rasmi ya shule.';
+ document.getElementById('analysis-panel').hidden=false;document.getElementById('analysis-panel').scrollIntoView({behavior:'smooth'});
 }
-document.getElementById('download-csv').onclick=()=>{if(!lastAnalysis.length)return;let rows=[['Somo','A','B','C','D','F','Jumla'],...lastAnalysis.map(r=>[r.name,r.A,r.B,r.C,r.D,r.F,r.total])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='Manyunyu_Uchambuzi_Madaraja.csv';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('download-csv').onclick=()=>{if(!lastAnalysis.length)return;let rows=[['Somo','A','B','C','D','F','Jumla','GPA ya somo','Nafasi','Waliofaulu','Asilimia ya ufaulu'],...lastAnalysis.map(r=>[r.name,r.A,r.B,r.C,r.D,r.F,r.total,r.gpa===null?'':r.gpa.toFixed(4),r.rank,r.pass,r.passRate.toFixed(1)+'%'])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='Manyunyu_Uchambuzi_Madaraja_GPA.csv';a.click();URL.revokeObjectURL(a.href)};
 document.getElementById('close-result').onclick=()=>document.getElementById('extract-panel').hidden=true;
 function net(){document.getElementById('connection').textContent=navigator.onLine?'Online':'Offline'}net();addEventListener('online',net);addEventListener('offline',net);refresh();if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));

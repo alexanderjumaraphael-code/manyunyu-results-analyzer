@@ -1,27 +1,13 @@
 <!doctype html><html lang="sw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#12304a"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"><title>Manyunyu Results Analyzer</title></head><body>
-<header><b class="mark">M</b><div><strong>Manyunyu Results Analyzer</strong><small>Matokeo kwa usahihi. Ripoti kwa urahisi.</small></div><span id="connection">Online</span></header>
-<main><section class="welcome"><small>MFUMO BINAFSI WA SHULE</small><h1>Karibu kwenye uchambuzi wa matokeo</h1><p>Hatua hii inafundisha mfumo kusoma maandishi yaliyomo kwenye PDF.</p></section>
-<section class="panel"><small>HATUA YA PILI</small><h2>Ingiza matokeo</h2><p>Chagua PDF ya NECTA au faili la Excel/CSV. PDF inaweza kusomwa baada ya injini ya usomaji kupatikana wakati kifaa kiko online.</p><label class="drop" for="result-file"><b>⇧</b><strong>Chagua faili la matokeo</strong><span>PDF, XLS, XLSX au CSV</span><em>Chagua faili</em></label><input id="result-file" type="file" accept=".pdf,.xls,.xlsx,.csv,application/pdf"><p id="message" role="status">Hakuna faili jipya lililochaguliwa.</p></section>
-<section class="panel"><small>HIFADHI YA KIFAA</small><h2>Faili zilizohifadhiwa <span id="count">0</span></h2><p>Chagua “Soma PDF” ili kujaribu kutoa maandishi ya PDF. Soma PDF kisha bonyeza “Chambua madaraja” ili kupata idadi ya A, B, C, D na F kwa kila somo.</p><div id="saved"><p class="empty">Bado hakuna faili lililohifadhiwa.</p></div></section>
+<header><b class="mark">M</b><div><strong>Manyunyu Results Analyzer</strong><small id="tagline">Matokeo kwa usahihi. Ripoti kwa urahisi.</small></div><span id="connection">Online</span></header>
+<main>
+<section class="toolbar"><label for="language-select">Lugha / Language</label><select id="language-select"><option value="sw">Kiswahili</option><option value="en">English</option></select><label for="theme-select">Muonekano / Display</label><select id="theme-select"><option value="colour">Rangi / Colour</option><option value="bw">Nyeusi na nyeupe / Black & white</option></select></section>
+<section class="welcome"><small>MFUMO BINAFSI WA SHULE</small><h1>Karibu kwenye uchambuzi wa matokeo</h1><p>Pakia matokeo ya NECTA, Mock au Pre-NECTA ili kuchambua madaraja ya masomo yaliyopo kwenye faili.</p></section>
+<section class="panel"><small>HATUA YA PILI</small><h2>Ingiza matokeo</h2><p>Chagua PDF ya matokeo. Mfumo utasoma maandishi yaliyomo ndani ya PDF.</p><label class="drop" for="result-file"><b>⇧</b><strong>Chagua faili la matokeo</strong><span>PDF</span><em>Chagua faili</em></label><input id="result-file" type="file" accept=".pdf,application/pdf"><p id="message" role="status">Hakuna faili jipya lililochaguliwa.</p></section>
+<section class="panel"><small>HIFADHI YA KIFAA</small><h2>Faili zilizohifadhiwa <span id="count">0</span></h2><p>Bonyeza “Soma PDF”, kisha “Chambua madaraja”.</p><div id="saved"><p class="empty">Bado hakuna faili lililohifadhiwa.</p></div></section>
 <section class="panel result-panel" id="extract-panel" hidden><small>MATOKEO YA USOMAJI</small><h2>Maandishi yaliyopatikana</h2><p id="extract-status"></p><pre id="extract-text"></pre><button id="close-result" class="secondary">Funga</button></section>
-<section class="panel result-panel" id="analysis-panel" hidden><small>UCHAMBUZI WA MADARAJA</small><h2>Matokeo kwa kila somo</h2><p id="analysis-status"></p><div id="analysis-table"></div><button id="download-csv" class="secondary" type="button">Pakua jedwali (CSV)</button></section><section class="notice"><b>Maelezo ya hatua hii</b><p>Mfumo unahesabu madaraja yanayopatikana kwenye maandishi ya PDF. HIST na HIST TZ huchambuliwa kama masomo mawili tofauti. GPA na Division hazihesabiwi katika hatua hii. Injini ya PDF hupakuliwa mara ya kwanza ukiwa online; baada ya hapo mfumo unaweza kuitumia ikiwa imehifadhiwa kwenye cache ya simu.</p></section></main><footer>Manyunyu Secondary School · Mfumo wa matumizi binafsi</footer>
-<section class="panel result-panel" id="combination-panel">
-  <small>HATUA YA TANO</small>
-  <h2>Uchambuzi wa Combinations</h2>
-  <p>Chagua combination ili kuona uchambuzi wa ufaulu wa wanafunzi.</p>
-
-  <label for="combination-select">Chagua Combination</label>
-  <select id="combination-select">
-    <option value="">Chagua combination</option>
-    <option value="PCB">PCB</option>
-    <option value="HKL">HKL</option>
-    <option value="HGK">HGK</option>
-    <option value="HGFa">HGFa</option>
-    <option value="HGLi">HGLi</option>
-    <option value="HGL">HGL</option>
-  </select>
-
-  <div id="combination-analysis">
-    Uchambuzi wa combination utaonekana hapa.
-  </div>
-</section><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script><script src="app.js"></script></body></html>
+<section class="panel result-panel" id="analysis-panel" hidden><small>UCHAMBUZI WA MADARAJA</small><h2>Matokeo kwa kila somo</h2><p id="analysis-status"></p><div id="analysis-table"></div><button id="download-csv" class="secondary" type="button">Pakua jedwali (CSV)</button></section>
+<section class="panel" id="combination-panel"><small>HATUA YA TANO</small><h2>Uchambuzi wa Combinations</h2><p>Chagua combination kuona muhtasari wa masomo yake. Mfumo utaonyesha masomo yaliyotambuliwa tu.</p><label for="combination-select">Chagua Combination</label><select id="combination-select"><option value="">Chagua combination</option><option value="PCB">PCB</option><option value="HKL">HKL</option><option value="HGK">HGK</option><option value="HGFa">HGFa</option><option value="HGLi">HGLi</option><option value="HGL">HGL</option></select><div id="combination-analysis">Uchambuzi wa combination utaonekana hapa baada ya kuchambua PDF.</div></section>
+<section class="notice"><b>Maelezo muhimu</b><p>Masomo yenye jumla ya sifuri hayaonyeshwi. HIST na HIST TZ hutambuliwa tofauti. GPA inayoonyeshwa ni wastani wa pointi za madaraja ya somo, si GPA rasmi ya shule. Uchanganuzi wa nafasi za wanafunzi kwa combination utahitaji rekodi za kila mwanafunzi.</p></section>
+</main><footer>Manyunyu Secondary School · Mfumo wa matumizi binafsi</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script><script src="app.js"></script></body></html>

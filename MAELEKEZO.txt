@@ -1,6 +1,7 @@
-TOLEO LA TATU
-- Lina kitufe cha Soma PDF kwa kila PDF iliyohifadhiwa.
-- Linajaribu kutoa maandishi ya PDF na kuonyesha preview.
-- PDF.js hupatikana kupitia CDN wakati kifaa kiko online; service worker hujaribu kuihifadhi kwenye cache kwa matumizi yajayo offline.
-- PDF ya picha iliyoskanishwa inahitaji OCR; haijaongezwa katika toleo hili.
-- Bado hakuna hesabu ya madaraja, GPA au division. Hiyo ndiyo hatua inayofuata baada ya kuthibitisha extraction.
+TOLEO LA NNE – UCHAMBUZI WA MADARAJA
+1. Pakia mafaili yote ya toleo hili kwenye GitHub (main branch), ukiruhusu overwrite ya mafaili yenye majina yanayofanana.
+2. Fungua tovuti na Soma PDF.
+3. Bonyeza Chambua madaraja.
+4. HIST na HIST TZ huhesabiwa kama masomo mawili tofauti.
+5. Pakua CSV ukitaka kuhifadhi jedwali.
+Tahadhari: hesabu ni idadi ya grade tokens zilizotolewa kwenye maandishi ya PDF. GPA, division na uhakiki wa jumla ya watahiniwa havijahesabiwa. Hakiki matokeo dhidi ya NECTA kabla ya kutumia ripoti rasmi.

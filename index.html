@@ -1,13 +1,74 @@
-<!doctype html><html lang="sw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#12304a"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"><title>Manyunyu Results Analyzer</title></head><body>
-<header><b class="mark">M</b><div><strong>Manyunyu Results Analyzer</strong><small id="tagline">Matokeo kwa usahihi. Ripoti kwa urahisi.</small></div><span id="connection">Online</span></header>
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<title>Manyunyu Results Analyzer</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-mark">M</div>
+  <div class="brand-copy"><strong>Manyunyu Results Analyzer</strong><span>Matokeo kwa usahihi · Ripoti kwa urahisi</span></div>
+  <span id="connection" class="connection">Online</span>
+</header>
 <main>
-<section class="toolbar"><label for="language-select">Lugha / Language</label><select id="language-select"><option value="sw">Kiswahili</option><option value="en">English</option></select><label for="theme-select">Muonekano / Display</label><select id="theme-select"><option value="colour">Rangi / Colour</option><option value="bw">Nyeusi na nyeupe / Black & white</option></select></section>
-<section class="welcome"><small>MFUMO BINAFSI WA SHULE</small><h1>Karibu kwenye uchambuzi wa matokeo</h1><p>Pakia matokeo ya NECTA, Mock au Pre-NECTA ili kuchambua madaraja ya masomo yaliyopo kwenye faili.</p></section>
-<section class="panel"><small>HATUA YA PILI</small><h2>Ingiza matokeo</h2><p>Chagua PDF ya matokeo. Mfumo utasoma maandishi yaliyomo ndani ya PDF.</p><label class="drop" for="result-file"><b>⇧</b><strong>Chagua faili la matokeo</strong><span>PDF</span><em>Chagua faili</em></label><input id="result-file" type="file" accept=".pdf,application/pdf"><p id="message" role="status">Hakuna faili jipya lililochaguliwa.</p></section>
-<section class="panel"><small>HIFADHI YA KIFAA</small><h2>Faili zilizohifadhiwa <span id="count">0</span></h2><p>Bonyeza “Soma PDF”, kisha “Chambua madaraja”.</p><div id="saved"><p class="empty">Bado hakuna faili lililohifadhiwa.</p></div></section>
-<section class="panel result-panel" id="extract-panel" hidden><small>MATOKEO YA USOMAJI</small><h2>Maandishi yaliyopatikana</h2><p id="extract-status"></p><pre id="extract-text"></pre><button id="close-result" class="secondary">Funga</button></section>
-<section class="panel result-panel" id="analysis-panel" hidden><small>UCHAMBUZI WA MADARAJA</small><h2>Matokeo kwa kila somo</h2><p id="analysis-status"></p><div id="analysis-table"></div><button id="download-csv" class="secondary" type="button">Pakua jedwali (CSV)</button></section>
-<section class="panel" id="combination-panel"><small>HATUA YA TANO</small><h2>Uchambuzi wa Combinations</h2><p>Chagua combination kuona muhtasari wa masomo yake. Mfumo utaonyesha masomo yaliyotambuliwa tu.</p><label for="combination-select">Chagua Combination</label><select id="combination-select"><option value="">Chagua combination</option><option value="PCB">PCB</option><option value="HKL">HKL</option><option value="HGK">HGK</option><option value="HGFa">HGFa</option><option value="HGLi">HGLi</option><option value="HGL">HGL</option></select><div id="combination-analysis">Uchambuzi wa combination utaonekana hapa baada ya kuchambua PDF.</div></section>
-<section class="notice"><b>Maelezo muhimu</b><p>Masomo yenye jumla ya sifuri hayaonyeshwi. HIST na HIST TZ hutambuliwa tofauti. GPA inayoonyeshwa ni wastani wa pointi za madaraja ya somo, si GPA rasmi ya shule. Uchanganuzi wa nafasi za wanafunzi kwa combination utahitaji rekodi za kila mwanafunzi.</p></section>
-</main><footer>Manyunyu Secondary School · Mfumo wa matumizi binafsi</footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script><script src="app.js"></script></body></html>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">MANYUNYU SECONDARY SCHOOL</span>
+      <h1>Uchambuzi wa Matokeo ya Mitihani</h1>
+      <p>Chambua ufaulu wa shule, masomo na combinations kwa mpangilio mmoja.</p>
+      <div class="hero-tags"><span>NECTA</span><span>Pre-NECTA</span><span>Mock</span></div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="book">▤</div><div class="cap">◆</div><div class="line-art"></div></div>
+  </section>
+
+  <section class="toolbar panel">
+    <div class="setting"><label for="language-select">Lugha / Language</label><select id="language-select"><option value="sw">Kiswahili</option><option value="en">English</option></select></div>
+    <div class="setting"><label for="theme-select">Muonekano / Display</label><select id="theme-select"><option value="colour">Rangi / Colour</option><option value="bw">Nyeusi na nyeupe / Black & white</option></select></div>
+  </section>
+
+  <section class="panel upload-panel">
+    <div class="section-heading"><div><span class="eyebrow">INGIZA TAARIFA</span><h2>Pakia matokeo ya mtihani</h2><p>Chagua faili moja kati ya PDF, Word au Excel.</p></div><span class="step">01</span></div>
+    <label class="drop" for="result-file"><span class="upload-icon">↑</span><strong>Chagua faili la matokeo</strong><span class="file-types">PDF · DOCX · XLSX · XLS · CSV</span><em>Chagua faili</em></label>
+    <input id="result-file" type="file" accept=".pdf,.docx,.xlsx,.xls,.csv,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv">
+    <p id="message" class="status" role="status">Hakuna faili jipya lililochaguliwa.</p>
+  </section>
+
+  <section class="panel">
+    <div class="section-heading"><div><span class="eyebrow">HIFADHI YA KIFAA</span><h2>Faili zilizohifadhiwa</h2><p>Faili zako huhifadhiwa kwenye kifaa hiki.</p></div><span id="count" class="count">0</span></div>
+    <div id="saved"><p class="empty">Bado hakuna faili lililohifadhiwa.</p></div>
+  </section>
+
+  <section class="panel result-panel" id="extract-panel" hidden>
+    <div class="section-heading"><div><span class="eyebrow">HATUA YA USOMAJI</span><h2>Maandishi yaliyopatikana</h2></div></div>
+    <p id="extract-status" class="status"></p><pre id="extract-text"></pre><button id="close-result" class="button button-light">Funga</button>
+  </section>
+
+  <section class="panel result-panel" id="analysis-panel" hidden>
+    <div class="section-heading"><div><span class="eyebrow">DASHBOARD YA UCHAMBUZI</span><h2>Muhtasari wa matokeo</h2></div><span class="step">02</span></div>
+    <p id="analysis-status" class="status"></p>
+    <div id="summary-cards" class="summary-grid"></div>
+    <div class="chart-panel"><h3>Mgawanyo wa madaraja kwa masomo</h3><div id="grade-chart" class="grade-chart"></div></div>
+    <h3 class="subheading">Matokeo kwa kila somo</h3><div id="analysis-table"></div>
+    <h3 class="subheading">GPA na upangaji wa masomo</h3><div id="ranking-table"></div>
+    <div class="export-row"><button id="download-xlsx" class="button">Pakua Excel</button><button id="download-csv" class="button button-light">Pakua CSV</button><button id="download-pdf" class="button button-dark">Chapisha / Hifadhi PDF</button></div>
+  </section>
+
+  <section class="panel" id="combination-panel">
+    <div class="section-heading"><div><span class="eyebrow">UCHAMBUZI WA KINA</span><h2>Uchambuzi wa Combinations</h2><p>Chagua combination kuona muhtasari wa masomo yake.</p></div><span class="step">03</span></div>
+    <label for="combination-select">Chagua Combination</label>
+    <select id="combination-select"><option value="">Chagua combination</option><option value="PCB">PCB</option><option value="HKL">HKL</option><option value="HGK">HGK</option><option value="HGFa">HGFa</option><option value="HGLi">HGLi</option><option value="HGL">HGL</option></select>
+    <div id="combination-analysis" class="combo-output">Uchambuzi utaonekana hapa baada ya kuchambua faili.</div>
+  </section>
+
+  <section class="notice"><strong>Kumbuka</strong><p>Masomo yasiyokuwa na rekodi hayatakuwa kwenye jedwali. GPA ya somo ni wastani wa pointi za madaraja yaliyotambuliwa, si GPA rasmi ya shule. Nafasi za wanafunzi kwa combination zitahitaji taarifa za kila mwanafunzi.</p></section>
+</main>
+<footer>Manyunyu Secondary School <span>·</span> Results Analysis System</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script src="app.js"></script>
+</body></html>

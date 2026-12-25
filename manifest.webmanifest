@@ -1,0 +1,10 @@
+{
+  "name": "Manyunyu Results Analyzer",
+  "short_name": "Manyunyu Analyzer",
+  "description": "Mfumo binafsi wa uchambuzi wa matokeo ya Manyunyu Secondary School",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f9",
+  "theme_color": "#12304a",
+  "icons": []
+}

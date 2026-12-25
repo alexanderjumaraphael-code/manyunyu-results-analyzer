@@ -1,1 +1,6 @@
-Toleo la pili: kupokea PDF/XLS/XLSX/CSV na kuhifadhi faili ndani ya kifaa kupitia IndexedDB. Bado halisomi maudhui ya faili wala kuhesabu madaraja. Hilo ni hatua inayofuata. Faili za matokeo hazipakwi GitHub.
+TOLEO LA TATU
+- Lina kitufe cha Soma PDF kwa kila PDF iliyohifadhiwa.
+- Linajaribu kutoa maandishi ya PDF na kuonyesha preview.
+- PDF.js hupatikana kupitia CDN wakati kifaa kiko online; service worker hujaribu kuihifadhi kwenye cache kwa matumizi yajayo offline.
+- PDF ya picha iliyoskanishwa inahitaji OCR; haijaongezwa katika toleo hili.
+- Bado hakuna hesabu ya madaraja, GPA au division. Hiyo ndiyo hatua inayofuata baada ya kuthibitisha extraction.

@@ -21,8 +21,9 @@ function analyseGrades(){let t=lastExtractedText;if(!t){alert('Soma PDF kwanza.'
   ['Biology (BIO)',String.raw`BIO\s*-\s*'([A-F])'`],
   ['Mathematics (MATH)',String.raw`MATH\s*-\s*'([A-F])'`],
   ['Physics (PHY)',String.raw`PHY\s*-\s*'([A-F])'`],
-  ['Business Studies (B/STUDIES)',String.raw`B/STUDIES\s*-\s*'([A-F])'`]
- ];
+  ['Business Studies (B/STUDIES)',String.raw`B/STUDIES\s*-\s*'([A-F])'`],
+ ['Literature (LIT)',String.raw`LIT\s*-\s*'([A-F])'`],
+['Civics (CIV)',String.raw`CIV\s*-\s*'([A-F])'];
  lastAnalysis=subjects.map(([name,pat])=>{let c=countGrades(t,pat);let total=Object.values(c).reduce((a,b)=>a+b,0);let points=Object.entries(c).reduce((sum,[grade,n])=>sum+n*GRADE_POINTS[grade],0);return {name,...c,total,gpa:total?points/total:null,pass:c.A+c.B+c.C+c.D,fail:c.F,passRate:total?100*(c.A+c.B+c.C+c.D)/total:0}});
  const ranked=[...lastAnalysis].filter(r=>r.total>0).sort((a,b)=>a.gpa-b.gpa||a.name.localeCompare(b.name));ranked.forEach((r,i)=>r.rank=i+1);lastAnalysis.forEach(r=>r.rank=ranked.find(x=>x.name===r.name)?.rank??'—');
  let html='<div class="table-wrap"><table><thead><tr><th>Somo</th><th>A</th><th>B</th><th>C</th><th>D</th><th>F</th><th>Jumla</th></tr></thead><tbody>';
